@@ -1,0 +1,749 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BingX S-Level Event - 2026 New Year Campaign</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+            color: #333;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .header {
+            text-align: center;
+            color: white;
+            margin-bottom: 40px;
+            animation: fadeInDown 0.8s ease;
+        }
+
+        .header h1 {
+            font-size: 2.2em;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .header .subtitle {
+            font-size: 1em;
+            opacity: 0.95;
+        }
+
+        .timeline {
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            margin-bottom: 40px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+            animation: fadeInUp 0.8s ease 0.2s both;
+        }
+
+        .timeline h2 {
+            color: #667eea;
+            margin-bottom: 25px;
+            font-size: 1.5em;
+            border-bottom: 3px solid #667eea;
+            padding-bottom: 10px;
+        }
+
+        .timeline-grid {
+            position: relative;
+            padding: 60px 40px 40px;
+            margin-top: 40px;
+            white-space: nowrap;
+            overflow-x: auto;
+            overflow-y: visible;
+        }
+
+        .timeline-grid::before {
+            content: '';
+            position: absolute;
+            left: 20px;
+            right: 20px;
+            top: 120px;
+            height: 3px;
+            background: linear-gradient(90deg, #667eea 0%, #764ba2 100%);
+            z-index: 0;
+        }
+
+        .timeline-item {
+            position: relative;
+            display: inline-block;
+            width: 150px;
+            padding: 15px;
+            margin: 0 15px;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 3px 15px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+            vertical-align: top;
+            text-align: center;
+        }
+
+        .timeline-item:nth-child(odd) {
+            margin-top: 0;
+        }
+
+        .timeline-item:nth-child(even) {
+            margin-top: 140px;
+        }
+
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            width: 16px;
+            height: 16px;
+            background: white;
+            border: 3px solid #667eea;
+            border-radius: 50%;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 2;
+        }
+
+        .timeline-item:nth-child(odd)::before {
+            bottom: -58px;
+        }
+
+        .timeline-item:nth-child(even)::before {
+            top: -58px;
+        }
+
+        .timeline-item::after {
+            content: '';
+            position: absolute;
+            width: 2px;
+            height: 40px;
+            background: #667eea;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 1;
+        }
+
+        .timeline-item:nth-child(odd)::after {
+            bottom: -40px;
+        }
+
+        .timeline-item:nth-child(even)::after {
+            top: -40px;
+        }
+
+        .timeline-item:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 8px 30px rgba(102, 126, 234, 0.3);
+        }
+
+        .timeline-item .date-range {
+            font-weight: 600;
+            color: #667eea;
+            margin-bottom: 6px;
+            font-size: 0.7em;
+            display: block;
+        }
+
+        .timeline-item .event-date {
+            color: #e74c3c;
+            font-weight: 700;
+            margin-bottom: 6px;
+            font-size: 0.85em;
+            display: block;
+        }
+
+        .timeline-item .event-date::before {
+            content: "📌 ";
+            margin-right: 2px;
+        }
+
+        .timeline-item .event-name {
+            color: #2c3e50;
+            font-size: 0.75em;
+            font-weight: 600;
+            margin-top: 4px;
+            line-height: 1.3;
+        }
+
+        .timeline-item.highlight {
+            background: linear-gradient(135deg, #ffeaa7 0%, #fdcb6e 100%);
+            border: 2px solid #f39c12;
+        }
+
+        .timeline-item.highlight::before {
+            background: #f39c12;
+            border-color: #f39c12;
+            width: 20px;
+            height: 20px;
+            box-shadow: 0 0 0 4px rgba(243, 156, 18, 0.2);
+        }
+
+        .timeline-item.success {
+            background: linear-gradient(135deg, #d4edda 0%, #a8e6cf 100%);
+            border: 2px solid #28a745;
+        }
+
+        .timeline-item.success::before {
+            background: #28a745;
+            border-color: #28a745;
+            width: 20px;
+            height: 20px;
+            box-shadow: 0 0 0 4px rgba(40, 167, 69, 0.2);
+        }
+
+        .activities {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(600px, 1fr));
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+
+        .activity-card {
+            background: white;
+            border-radius: 15px;
+            padding: 35px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            animation: fadeInUp 0.8s ease both;
+        }
+
+        .activity-card:nth-child(1) { animation-delay: 0.3s; }
+        .activity-card:nth-child(2) { animation-delay: 0.4s; }
+        .activity-card:nth-child(3) { animation-delay: 0.5s; }
+        .activity-card:nth-child(4) { animation-delay: 0.6s; }
+
+        .activity-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 50px rgba(0,0,0,0.3);
+        }
+
+        .activity-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 20px;
+            padding-bottom: 20px;
+            border-bottom: 2px solid #f0f0f0;
+        }
+
+        .activity-title {
+            flex: 1;
+        }
+
+        .activity-title h3 {
+            font-size: 1.4em;
+            color: #667eea;
+            margin-bottom: 5px;
+        }
+
+        .activity-title .en-title {
+            color: #999;
+            font-size: 0.75em;
+            font-style: italic;
+        }
+
+        .prize-pool {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            color: white;
+            padding: 15px 25px;
+            border-radius: 50px;
+            text-align: center;
+            font-weight: bold;
+            box-shadow: 0 4px 15px rgba(245, 87, 108, 0.4);
+            min-width: 140px;
+        }
+
+        .prize-pool .amount {
+            font-size: 1.4em;
+            display: block;
+        }
+
+        .prize-pool .label {
+            font-size: 0.7em;
+            opacity: 0.9;
+        }
+
+        .activity-time {
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            border-left: 4px solid #667eea;
+        }
+
+        .activity-time .time-label {
+            font-weight: bold;
+            color: #667eea;
+            margin-bottom: 8px;
+            display: block;
+        }
+
+        .activity-time .time-detail {
+            font-size: 0.85em;
+            line-height: 1.6;
+            color: #555;
+        }
+
+        .activity-intro {
+            background: linear-gradient(135deg, #ffecd2 0%, #fcb69f 100%);
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            font-size: 0.95em;
+            color: #333;
+            text-align: center;
+            font-weight: 500;
+        }
+
+        .section {
+            margin-bottom: 20px;
+        }
+
+        .section-title {
+            background: #667eea;
+            color: white;
+            padding: 10px 15px;
+            border-radius: 5px;
+            margin-bottom: 12px;
+            font-weight: bold;
+            font-size: 0.95em;
+        }
+
+        .section-content {
+            padding: 15px;
+            background: #f8f9fa;
+            border-radius: 8px;
+            line-height: 1.8;
+        }
+
+        .section-content ul {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        .section-content li {
+            padding: 8px 0;
+            padding-left: 25px;
+            position: relative;
+        }
+
+        .section-content li:before {
+            content: "▸";
+            position: absolute;
+            left: 5px;
+            color: #667eea;
+            font-weight: bold;
+        }
+
+        .highlight-box {
+            background: linear-gradient(135deg, #a8edea 0%, #fed6e3 100%);
+            padding: 20px;
+            border-radius: 10px;
+            margin-top: 15px;
+            border: 2px dashed #667eea;
+        }
+
+        .stats-bar {
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            text-align: center;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+            animation: fadeInUp 0.8s ease 0.7s both;
+        }
+
+        .stats-container {
+            display: flex;
+            justify-content: space-around;
+            flex-wrap: wrap;
+            gap: 30px;
+        }
+
+        .stat-item {
+            flex: 1;
+            min-width: 200px;
+        }
+
+        .stat-value {
+            font-size: 1.8em;
+            font-weight: bold;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 10px;
+        }
+
+        .stat-label {
+            color: #666;
+            font-size: 0.9em;
+        }
+
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 2em;
+            }
+
+            .timeline-grid {
+                padding: 50px 10px 30px;
+            }
+
+            .timeline-item {
+                width: 120px;
+                padding: 12px;
+                margin: 0 10px;
+            }
+
+            .timeline-item .date-range {
+                font-size: 0.65em;
+            }
+
+            .timeline-item .event-date {
+                font-size: 0.75em;
+            }
+
+            .timeline-item .event-name {
+                font-size: 0.7em;
+            }
+
+            .activities {
+                grid-template-columns: 1fr;
+            }
+
+            .activity-card {
+                padding: 20px;
+            }
+
+            .activity-header {
+                flex-direction: column;
+            }
+
+            .prize-pool {
+                margin-top: 15px;
+                align-self: flex-start;
+            }
+        }
+
+        .nav-hint {
+            text-align: center;
+            color: white;
+            margin-top: 30px;
+            opacity: 0.8;
+            font-size: 0.9em;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🎊 BingX S-Level Event 🎊</h1>
+            <div class="subtitle">2026 New Year Trading Campaign | Total Prize Pool $7,000,000</div>
+        </div>
+
+        <div class="timeline">
+            <h2>📅 Event Schedule</h2>
+            <div class="timeline-grid">
+                <div class="timeline-item">
+                    <div class="date-range">Dec 29 - Jan 2</div>
+                    <div class="event-date">Dec 30</div>
+                    <div class="event-name">Dec Tier S Event</div>
+                </div>
+                <div class="timeline-item">
+                    <div class="date-range">Dec 29 - Jan 2</div>
+                    <div class="event-date">Jan 2</div>
+                    <div class="event-name">Tier B New Year Event</div>
+                </div>
+                <div class="timeline-item">
+                    <div class="date-range">Jan 5 - Jan 11</div>
+                    <div class="event-date">Jan 7</div>
+                    <div class="event-name">Social Media Warm-up</div>
+                </div>
+                <div class="timeline-item highlight">
+                    <div class="date-range">Jan 12 - Jan 18</div>
+                    <div class="event-date">Jan 14</div>
+                    <div class="event-name">S-Level Campaign Launch 🔥</div>
+                </div>
+                <div class="timeline-item">
+                    <div class="date-range">Jan 19 - Jan 25</div>
+                    <div class="event-date">Jan 21</div>
+                    <div class="event-name">Phase 1 Solo Contest Start</div>
+                </div>
+                <div class="timeline-item">
+                    <div class="date-range">Jan 26 - Feb 1</div>
+                    <div class="event-date">Jan 28</div>
+                    <div class="event-name">Phase 2 Solo Contest Start</div>
+                </div>
+                <div class="timeline-item">
+                    <div class="date-range">Feb 2 - Feb 8</div>
+                    <div class="event-date">Feb 4</div>
+                    <div class="event-name">Tier S Campaign End</div>
+                </div>
+                <div class="timeline-item success">
+                    <div class="date-range">Feb 9 - Feb 15</div>
+                    <div class="event-date">Feb 13</div>
+                    <div class="event-name">Rewards Distributed ✅</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="activities">
+            <!-- Activity 1: Triple Fortunes -->
+            <div class="activity-card">
+                <div class="activity-header">
+                    <div class="activity-title">
+                        <h3>🪙 Triple Fortunes</h3>
+                    </div>
+                    <div class="prize-pool">
+                        <span class="label">Prize Pool</span>
+                        <span class="amount">$4.5M</span>
+                    </div>
+                </div>
+
+                <div class="activity-time">
+                    <span class="time-label">⏰ Event Period</span>
+                    <div class="time-detail">2026-01-14 00:00 to 2026-02-03 23:59 (UTC+8)</div>
+                </div>
+
+                <div class="activity-intro">
+                    Finish tasks & collect Gold Coins to win a share of Triple Fortunes!
+                </div>
+
+                <div class="section">
+                    <div class="section-title">✨ Highlights</div>
+                    <div class="section-content">
+                        <ul>
+                            <li><strong>No registration threshold!</strong> Sign up and receive triple gifts</li>
+                            <li><strong>100% rewards</strong> - Complete tasks to claim prizes</li>
+                            <li><strong>Collect all coins</strong> and enjoy 2026 USDT exclusively!</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="section">
+                    <div class="section-title">📖 How to Play</div>
+                    <div class="section-content">
+                        <strong>Process:</strong><br>
+                        Sign up → Choose fortune card → Test 2026 fortune → Make 2026 wish → Receive first gold coin → Complete tasks, earn gold coins, collect all to receive 2026 USDT!
+                    </div>
+                </div>
+
+                <div class="section">
+                    <div class="section-title">📋 Detailed Rules</div>
+                    <div class="section-content">
+                        <ul>
+                            <li><strong>Three stages</strong> total - each stage has different tasks. Complete to receive gold coins and mystery boxes</li>
+                            <li>Each stage has gold coin requirements - collect required amount to unlock additional rewards (up to <strong>2026 USDT</strong> max)</li>
+                        </ul>
+                        <div class="highlight-box">
+                            <strong>⚠️ Important Notes:</strong><br>
+                            • Daily trading tasks only give mystery boxes (no gold coins)<br>
+                            • New tasks issued after each stage - previous stage tasks become invalid<br>
+                            • Stage 3 reward: 2026 USDT limited to <strong>first 100 users</strong>; remaining users share 202.6K USDT prize pool (max 2026 USDT per person)
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Activity 2: Solo Trading Contest -->
+            <div class="activity-card">
+                <div class="activity-header">
+                    <div class="activity-title">
+                        <h3>🏆 Solo Trading Contest</h3>
+                    </div>
+                    <div class="prize-pool">
+                        <span class="label">Prize Pool</span>
+                        <span class="amount">$2.06M</span>
+                    </div>
+                </div>
+
+                <div class="activity-time">
+                    <span class="time-label">⏰ Event Period</span>
+                    <div class="time-detail">
+                        <strong>Registration:</strong> Jan 14 00:00 to Feb 3 18:00 (UTC+8)<br>
+                        <strong>Phase 1:</strong> Jan 21 00:00 to Jan 27 18:00 (UTC+8)<br>
+                        <strong>Phase 2:</strong> Jan 28 00:00 to Feb 3 18:00 (UTC+8)
+                    </div>
+                </div>
+
+                <div class="activity-intro">
+                    Spot or Futures — choose any leaderboard!
+                </div>
+
+                <div class="section">
+                    <div class="section-title">✨ Highlights</div>
+                    <div class="section-content">
+                        <ul>
+                            <li>Futures leaderboard rewards expanded to <strong>Top 1,000</strong></li>
+                            <li>First place enjoys up to <strong>$568,000</strong></li>
+                            <li>Two <strong>7-day</strong> rounds total — stack and claim rewards!</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="section">
+                    <div class="section-title">📊 Competition Details</div>
+                    <div class="section-content">
+                        <strong>📌 Registration Threshold:</strong> No registration threshold!<br><br>
+                        <strong>📊 Competition Metrics:</strong><br>
+                        • Futures trading volume<br>
+                        • Futures ROI<br>
+                        • Spot trading volume<br><br>
+                        <strong>📅 Event Schedule:</strong> Two phases, each lasting 7 days
+                    </div>
+                </div>
+
+                <div class="highlight-box">
+                    <strong>🎯 Key Tip:</strong><br>
+                    Both phases can be joined simultaneously - rewards can be stacked! Double your chances!
+                </div>
+            </div>
+
+            <!-- Activity 3: Referral Contest -->
+            <div class="activity-card">
+                <div class="activity-header">
+                    <div class="activity-title">
+                        <h3>👥 Referral Contest</h3>
+                    </div>
+                    <div class="prize-pool">
+                        <span class="label">Prize Pool</span>
+                        <span class="amount">$155.5K</span>
+                    </div>
+                </div>
+
+                <div class="activity-time">
+                    <span class="time-label">⏰ Event Period</span>
+                    <div class="time-detail">2026-01-14 00:00 to 2026-02-03 23:59 (UTC+8)</div>
+                </div>
+
+                <div class="activity-intro">
+                    Invite 1 friend and share the prize pool
+                </div>
+
+                <div class="section">
+                    <div class="section-title">✨ Highlights</div>
+                    <div class="section-content">
+                        <ul>
+                            <li>Individual can enjoy up to <strong>$10,000</strong></li>
+                            <li>Invite just <strong>1 person</strong> and guarantee a share of the prize pool!</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="section">
+                    <div class="section-title">📋 Rules</div>
+                    <div class="section-content">
+                        <strong>✅ Valid Referral:</strong><br>
+                        Invite ≥1 friend, and the friend completes their first Futures or Spot trade (including copy trading) of ≥100 USDT<br><br>
+                        <strong>🏅 Leaderboard Eligibility:</strong><br>
+                        Invite ≥1 friend
+                    </div>
+                </div>
+
+                <div class="highlight-box">
+                    <strong>💡 Tip:</strong><br>
+                    Super low threshold! Invite 1 person to share the pool - invite more, earn more!
+                </div>
+            </div>
+
+            <!-- Activity 4: Social Media Share -->
+            <div class="activity-card">
+                <div class="activity-header">
+                    <div class="activity-title">
+                        <h3>📱 Media for Rewards</h3>
+                    </div>
+                    <div class="prize-pool">
+                        <span class="label">Prize Pool</span>
+                        <span class="amount">$284.5K</span>
+                    </div>
+                </div>
+
+                <div class="activity-time">
+                    <span class="time-label">⏰ Event Period</span>
+                    <div class="time-detail">2026-01-14 00:00 to 2026-02-03 23:59 (UTC+8)</div>
+                </div>
+
+                <div class="activity-intro">
+                    Share on social media to claim rewards
+                </div>
+
+                <div class="section">
+                    <div class="section-title">✨ Highlights</div>
+                    <div class="section-content">
+                        <strong style="font-size: 1.1em; color: #667eea;">Share on social media to get $15!</strong>
+                    </div>
+                </div>
+
+                <div class="section">
+                    <div class="section-title">📋 How to Participate</div>
+                    <div class="section-content">
+                        Share the event image to your personal social media to receive a <strong>$15 Position Voucher!</strong>
+                    </div>
+                </div>
+
+                <div class="highlight-box">
+                    <strong>🚀 Easiest Reward:</strong><br>
+                    Just share one image and instantly get a $15 Position Voucher! Open to everyone!
+                </div>
+            </div>
+        </div>
+
+        <div class="stats-bar">
+            <h2 style="color: #667eea; margin-bottom: 30px;">📊 Event Overview</h2>
+            <div class="stats-container">
+                <div class="stat-item">
+                    <div class="stat-value">$7M</div>
+                    <div class="stat-label">Total Prize Pool</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-value">4</div>
+                    <div class="stat-label">Event Modules</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-value">21 Days</div>
+                    <div class="stat-label">Event Duration</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-value">$568K</div>
+                    <div class="stat-label">Highest Single Reward</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="nav-hint">
+            💡 Tip: Scroll to view all event details | Suitable for presentation purposes
+        </div>
+    </div>
+</body>
+</html>
